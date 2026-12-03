@@ -1,0 +1,205 @@
+/* Date Night Detectives pages.
+   Same white page and graphite ink as the rest of the site.
+   The one loud object here is the case folder that holds the hints. */
+
+:root {
+  --kraft: #e8bc70;
+  --kraft-dark: #cd9e54;
+  --kraft-ink: #4a3414;
+  --stamp: #cd202c;
+  --typed: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, "Courier New", monospace;
+}
+
+.cover.photo {
+  padding: 0;
+  aspect-ratio: 17 / 22;
+  background: #0f3c40;
+}
+
+.eyebrow {
+  font-family: var(--typed);
+  font-size: var(--step--1);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.6rem;
+}
+.casefile {
+  max-width: 40rem;
+}
+.casefile h1 {
+  font-size: clamp(1.9rem, 1.3rem + 2.4vw, 2.9rem);
+  max-width: 18ch;
+  margin-bottom: 0.4rem;
+}
+.casefile h2 {
+  font-size: var(--step-2);
+  margin: 2.25rem 0 0.6rem;
+}
+.case-meta {
+  color: var(--muted);
+  margin-bottom: 1.25rem;
+}
+
+/* The folder */
+
+.folder {
+  position: relative;
+  background: var(--kraft);
+  padding: 1.1rem 0.9rem 1.2rem;
+  margin: 3.4rem 0 0;
+  border-radius: 0 6px 6px 6px;
+  box-shadow: 0 3px 0 var(--kraft-dark);
+}
+.folder::before {
+  content: attr(data-tab);
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  background: var(--kraft-dark);
+  color: var(--kraft-ink);
+  font-family: var(--typed);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.9rem 0.3rem;
+  border-radius: 6px 6px 0 0;
+}
+
+.hint {
+  background: #fff;
+  border-top: 0.45rem solid var(--stamp);
+  margin: 0 0 0.9rem;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+}
+.hint:last-of-type {
+  margin-bottom: 0;
+}
+.hint summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  min-height: 3.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.hint summary::-webkit-details-marker {
+  display: none;
+}
+.hint .lvl {
+  display: block;
+  font-family: var(--typed);
+  font-weight: 400;
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+.hint .cta {
+  flex-shrink: 0;
+  background: var(--ink);
+  color: #fff;
+  font-size: var(--step--1);
+  padding: 0.5rem 0.85rem;
+  border-radius: 2px;
+}
+.hint .cta .opened,
+.hint[open] .cta .closed {
+  display: none;
+}
+.hint[open] .cta {
+  background: none;
+  color: var(--muted);
+  padding-right: 0;
+  font-weight: 400;
+}
+.hint[open] .cta .opened {
+  display: inline;
+}
+.hint[open] summary {
+  cursor: default;
+}
+.hint.locked summary {
+  cursor: not-allowed;
+  color: var(--muted);
+}
+.hint.locked .cta {
+  background: #9aa1a9;
+}
+.hint .body {
+  padding: 0 1rem 1rem;
+}
+.hint .body p {
+  font-size: 1.125rem;
+  line-height: 1.5;
+  margin: 0 0 0.5rem;
+}
+.hint .body .ref {
+  font-family: var(--typed);
+  font-size: var(--step--1);
+  color: var(--muted);
+  margin: 0;
+}
+
+.tally {
+  font-family: var(--typed);
+  font-size: 0.95rem;
+  margin: 1.25rem 0 0.25rem;
+}
+.note {
+  font-weight: 700;
+  min-height: 1.6em;
+  margin: 0;
+}
+.linkbtn {
+  font: inherit;
+  color: var(--link);
+  background: none;
+  border: 0;
+  padding: 0.4rem 0;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+/* Case list on the kit page */
+
+.cases {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 0;
+  max-width: 42rem;
+}
+.cases li {
+  display: grid;
+  grid-template-columns: 5.25rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--rule);
+}
+.cases li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+.cases .fmt {
+  font-size: var(--step--1);
+  font-weight: 700;
+  color: var(--muted);
+  padding-top: 0.15rem;
+}
+.cases a {
+  font-weight: 700;
+}
+.cases .desc {
+  display: block;
+  color: var(--muted);
+  font-size: 0.97rem;
+}
+.start {
+  max-width: var(--measure);
+  padding-left: 1.2rem;
+}
+.start li {
+  margin-bottom: 0.6rem;
+}

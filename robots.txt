@@ -2,3 +2,5 @@ User-agent: *
 Disallow: /claude/files/
 Disallow: /retirement/kit/
 Disallow: /retirement/files/
+Disallow: /detectives/kit/
+Disallow: /detectives/files/
